@@ -1,0 +1,11 @@
+# Go build artifacts
+backend/server
+backend/bin/
+
+# SQLite runtime files
+*.db
+*.db-wal
+*.db-shm
+
+# OS noise
+.DS_Store
