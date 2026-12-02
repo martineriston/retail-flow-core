@@ -38,10 +38,12 @@ func main() {
 
 	productService := service.NewProductService(db)
 	stockService := service.NewStockService(db)
+	saleService := service.NewSaleService(db)
 
 	router := handler.NewRouter(
 		handler.NewProductHandler(productService),
 		handler.NewStockHandler(stockService),
+		handler.NewSaleHandler(saleService),
 	)
 
 	server := &http.Server{

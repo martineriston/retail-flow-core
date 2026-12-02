@@ -40,6 +40,7 @@ func newTestServer(t *testing.T) (http.Handler, *sql.DB) {
 	router := handler.NewRouter(
 		handler.NewProductHandler(service.NewProductService(db)),
 		handler.NewStockHandler(service.NewStockService(db)),
+		handler.NewSaleHandler(service.NewSaleService(db)),
 	)
 	return router, db
 }
