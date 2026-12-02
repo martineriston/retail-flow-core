@@ -37,7 +37,10 @@ func newTestServer(t *testing.T) (http.Handler, *sql.DB) {
 		t.Fatalf("migrasi test: %v", err)
 	}
 
-	router := handler.NewRouter(handler.NewProductHandler(service.NewProductService(db)))
+	router := handler.NewRouter(
+		handler.NewProductHandler(service.NewProductService(db)),
+		handler.NewStockHandler(service.NewStockService(db)),
+	)
 	return router, db
 }
 
